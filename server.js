@@ -6,6 +6,7 @@ const BookingRoutes = require('./Routes/booking-routes')
 const MessageRoutes = require('./Routes/message-routes')
 const AdminRoutes = require('./Routes/admin-routes')
 const AuthRoutes = require('./Routes/auth-routes')
+const PaymentRoutes = require('./Routes/payment-routes')
 const app = express()
 
 mongoose.connect(process.env.MONGODB_URI)
@@ -18,6 +19,7 @@ app.use("/api/booking",BookingRoutes)
 app.use("/api/message",MessageRoutes)
 app.use("/api/admin",AdminRoutes)
 app.use("/api/auth",AuthRoutes)
+app.use("/api/payment",PaymentRoutes)
 
 app.listen(process.env.PORT,()=>{
     console.log("Server is running")
