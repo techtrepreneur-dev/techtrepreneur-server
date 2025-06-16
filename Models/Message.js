@@ -5,6 +5,10 @@ const MessageSchema = new mongoose.Schema({
    email:String,
    phone:String,
    message:String,
+    time: { 
+    type: String, 
+    default: () => new Date().toTimeString().split(' ')[0], // e.g., "22:22:50"
+   },
    status: {
     type: String,
     default: "New"
