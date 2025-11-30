@@ -7,14 +7,16 @@ const createBooking = async (req, res) => {
 
         res.status(201).json({
             success: true,
-            data: result
+            data: result,
+            error:""
         })
     }
     catch (error) {
         console.log(error)
         res.status(500).json({
             success: false,
-            message: "Something went wrong with server"
+            data:[],
+            error: "Something went wrong with server"
         })
     }
 }
@@ -25,14 +27,16 @@ const getBookings = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            data: result
+            data: result,
+            error:""
         })
     }
     catch (error) {
         console.log(error)
         res.status(500).json({
             success: false,
-            message: "Something went wrong with server"
+            data:[],
+            error: "Something went wrong with server"
         })
     }
 }
@@ -41,17 +45,18 @@ const getBookingsDates = async (req, res) => {
     try {
         dateParam = req.query.date
         const result = await Booking.find({ date: dateParam })
-        console.log(result)
         res.status(200).json({
             success: true,
-            data: result
+            data: result,
+            error:""
         })
     }
     catch (error) {
         console.log(error)
         res.status(500).json({
             success: false,
-            message: "Something went wrong with server"
+            data:[],
+            error: "Something went wrong with server"
         })
     }
 }
